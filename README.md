@@ -5,7 +5,7 @@
 </p>
 
 ## Schematic
-[![Schematic](Photo/schematic.png)](Photo/schematic.svg)
+[![Schematic](Photo/schematic.svg)](Photo/schematic.svg)
 
 **Warning:** the circuit contains 170 V DC.
 
