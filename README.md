@@ -4,13 +4,21 @@
   <img src="Photo/IMG_7397.jpeg" width="45%" alt="Nixie clock with IN12 tubes"/>
 </p>
 
-## BOX
+## Schematic
+[![Schematic](Photo/schematic.png)](Photo/schematic.png)
+
+**Warning:** the circuit contains 170 V DC.
+
+## Firmware
 TBD
 
 ## BOX
-Box for the clock you can find on my [printables](https://www.printables.com/model/1975718-box-for-nixie-tubes-clock) 
+Box for the clock you can find on my [printables](https://www.printables.com/model/1975718-box-for-nixie-tubes-clock).
+<br>The electronics consist of three perfboards connected via pin headers. The first handles the nixie tube multiplexing, the second holds the MCU, the RTC, and the cathode and anode nixie tubes switching, and the third contains the power supply and buttons.
 
 ## BOM
+* IN12 Nixie tubes
 * [Arduino pro mini](https://www.laskakit.cz/arduino-pro-mini--atmega328-5v-16mhz--klon/)
 * [DS3231 AT24C32](https://www.laskakit.cz/arduino-rtc-hodiny-realneho-casu-ds3231-at24c32/)
-* Schematic based on my other [Nixie clock](https://github.com/StavJi/Nixie_Clock_Z574M)
+* [LDO AMS1117 5V](https://www.laskakit.cz/modul-stabilizatoru-napeti-ams1117-5v/)
+* [Perfboards](https://www.gme.cz/v/1508180/rademacher-up830ep-univerzalni-spoj-160x100mm)
