@@ -1,4 +1,8 @@
 # Nixie Clock with IN12 tubes
+<p float="left">
+  <img src="Photo/IMG_7396.jpeg" width="45%" alt="Nixie clock with IN12 tubes"/>
+  <img src="Photo/IMG_7397.jpeg" width="45%" alt="Nixie clock with IN12 tubes"/>
+</p>
 
 ## BOX
 Box for the clock you can find on my printables https://www.printables.com/model/1975718-box-for-nixie-tubes-clock
