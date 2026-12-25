@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "port",
+      "type": "promptString",
+      "description": "Serial port of the USB-UART adapter (COM5, /dev/ttyUSB0)",
+      "default": "COM5"
+    },
+    {
+      "id": "baud",
+      "type": "pickString",
+      "description": "Bootloader speed: 57600 = stock Pro Mini, 115200 = Optiboot",
+      "options": ["57600", "115200"],
+      "default": "57600"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Configure firmware",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--preset", "firmware"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build firmware",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "--preset", "firmware"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Configure firmware",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": { "base": "$gcc", "fileLocation": ["autoDetect", "${workspaceFolder}/build/firmware"] }
+    },
+    {
+      "label": "Set upload port",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--preset", "firmware", "-DNIXIE_PORT=${input:port}", "-DNIXIE_BAUD=${input:baud}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Upload firmware",
+      "detail": "Disconnect 12 V and unplug the power supply board first!",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "--preset", "flash"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Set upload port",
+      "problemMatcher": []
+    }
+  ]
+}
